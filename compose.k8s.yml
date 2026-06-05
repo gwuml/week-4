@@ -1,0 +1,20 @@
+services:
+  k8s-seeder:
+    build:
+      context: .
+      dockerfile: services/loghub/Dockerfile
+    profiles: ["k8s"]
+    networks:
+      k8snet:
+        ipv4_address: 10.10.80.10
+      mgmt:
+        ipv4_address: 10.10.60.150
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: ["ALL"]
+
+networks:
+  k8snet:
+    internal: true
+    ipam:
+      config:
+        - subnet: 10.10.80.0/24

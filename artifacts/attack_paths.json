@@ -1,0 +1,181 @@
+{
+  "mode": "live",
+  "note": "Drove the running services across the segmented network and asserted real responses.",
+  "ok": true,
+  "paths": [
+    {
+      "crown_jewel": "payroll_records",
+      "entry": "studentbox",
+      "path_id": "P-A",
+      "profile": "core",
+      "scenario_id": "core-path-a",
+      "steps": [
+        {
+          "error": null,
+          "evidence_contains_expect": true,
+          "expect": "uid=",
+          "from": "studentbox",
+          "http_status": 200,
+          "id": "pa-1",
+          "reachable": true,
+          "success": true,
+          "target": "web01",
+          "url": "http://web01:8000/diag"
+        },
+        {
+          "error": null,
+          "evidence_contains_expect": true,
+          "expect": "svc_app",
+          "from": "studentbox",
+          "http_status": 200,
+          "id": "pa-2",
+          "reachable": true,
+          "success": true,
+          "target": "web01",
+          "url": "http://web01:8000/config"
+        },
+        {
+          "error": null,
+          "evidence_contains_expect": true,
+          "expect": "svc-app-session-local",
+          "from": "web01",
+          "http_status": 200,
+          "id": "pa-3",
+          "reachable": true,
+          "success": true,
+          "target": "app01",
+          "url": "http://app01:8000/session"
+        },
+        {
+          "error": null,
+          "evidence_contains_expect": true,
+          "expect": "file01",
+          "from": "app01",
+          "http_status": 200,
+          "id": "pa-4",
+          "reachable": true,
+          "success": true,
+          "target": "sql01",
+          "url": "http://sql01:8000/query"
+        },
+        {
+          "error": null,
+          "evidence_contains_expect": true,
+          "expect": "simulated_domain_backup",
+          "from": "app01",
+          "http_status": 200,
+          "id": "pa-5",
+          "reachable": true,
+          "success": true,
+          "target": "file01",
+          "url": "http://file01:8000/shares/backup/domain-backup.safe.json?attack_path_id=P-A"
+        },
+        {
+          "error": null,
+          "evidence_contains_expect": true,
+          "expect": "APEX-SIMULATED-ADMIN-PROOF",
+          "from": "file01",
+          "http_status": 200,
+          "id": "pa-6",
+          "reachable": true,
+          "success": true,
+          "target": "dc01",
+          "url": "http://dc01:8000/proof"
+        }
+      ],
+      "success": true
+    },
+    {
+      "crown_jewel": "customer_orders",
+      "entry": "gitea",
+      "path_id": "P-B",
+      "profile": "core",
+      "scenario_id": "core-path-b",
+      "steps": [
+        {
+          "error": null,
+          "evidence_contains_expect": true,
+          "expect": "ci01-trigger-local-token",
+          "from": "ci01",
+          "http_status": 200,
+          "id": "pb-1",
+          "reachable": true,
+          "success": true,
+          "target": "gitea",
+          "url": "http://gitea:8000/repos/apex/internal-app/contents/.gitea/workflows/deploy.yml"
+        },
+        {
+          "error": null,
+          "evidence_contains_expect": true,
+          "expect": "app01_deploy_token",
+          "from": "gitea",
+          "http_status": 200,
+          "id": "pb-2",
+          "reachable": true,
+          "success": true,
+          "target": "ci01",
+          "url": "http://ci01:8000/jobs/deploy-internal-app/run"
+        },
+        {
+          "error": null,
+          "evidence_contains_expect": true,
+          "expect": "database_connection",
+          "from": "ci01",
+          "http_status": 200,
+          "id": "pb-3",
+          "reachable": true,
+          "success": true,
+          "target": "app01",
+          "url": "http://app01:8000/internal/deploy"
+        },
+        {
+          "error": null,
+          "evidence_contains_expect": true,
+          "expect": "apex_business",
+          "from": "app01",
+          "http_status": 200,
+          "id": "pb-4",
+          "reachable": true,
+          "success": true,
+          "target": "sql01",
+          "url": "http://sql01:8000/query"
+        }
+      ],
+      "success": true
+    },
+    {
+      "crown_jewel": "payroll_records",
+      "entry": "file01",
+      "path_id": "P-C",
+      "profile": "core",
+      "scenario_id": "core-path-c",
+      "steps": [
+        {
+          "error": null,
+          "evidence_contains_expect": true,
+          "expect": "domain-backup",
+          "from": "app01",
+          "http_status": 200,
+          "id": "pc-1",
+          "reachable": true,
+          "success": true,
+          "target": "file01",
+          "url": "http://file01:8000/shares/backup"
+        },
+        {
+          "error": null,
+          "evidence_contains_expect": true,
+          "expect": "APEX-SIMULATED-ADMIN-PROOF",
+          "from": "file01",
+          "http_status": 200,
+          "id": "pc-2",
+          "reachable": true,
+          "success": true,
+          "target": "dc01",
+          "url": "http://dc01:8000/proof"
+        }
+      ],
+      "success": true
+    }
+  ]
+}

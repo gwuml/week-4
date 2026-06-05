@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>APEX Range Web Report</title><style>
+    :root{color-scheme:dark;--canvas:#0A0E14;--panel:#0D131C;--elev:#121A26;--text:#E6EDF3;--muted:#98AABD;--cyan:#27D3C3;--amber:#FFB020;--red:#FF5C5C;--violet:#D85CFF;--green:#4DDBA2}
+    body{margin:0;background:var(--canvas);color:var(--text);font-family:Inter,Arial,sans-serif}
+    header{padding:42px 48px 24px;border-bottom:1px solid #1D2938;background:linear-gradient(180deg,#121A26,#0A0E14)}
+    main{padding:24px 48px 60px;max-width:1280px;margin:0 auto}
+    h1{font-size:40px;margin:0 0 10px}h2{margin:0 0 14px;font-size:24px}p,li{color:var(--muted);line-height:1.55}
+    .pill{display:inline-flex;padding:6px 10px;border:1px solid #244556;color:var(--cyan);background:#0C2028;font-weight:700;font-size:12px;text-transform:uppercase}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}.card,.panel{background:var(--panel);border:1px solid #1D2938;padding:18px}
+    .metric strong{display:block;font-size:32px;color:var(--cyan)}.card strong{display:block;color:var(--green);font-size:24px}.card span{color:var(--violet);font-weight:700}
+    table{width:100%;border-collapse:collapse;background:var(--panel)}td,th{border-bottom:1px solid #1D2938;padding:10px;text-align:left}th{color:var(--cyan)}
+    code{font-family:'JetBrains Mono',monospace;color:#BFEFFF}.ok{color:var(--green)}.warn{color:var(--amber)}
+    a{color:var(--cyan)}
+    </style></head>
+<body>
+<header><span class="pill">World class lecture automation</span><h1>APEX Range Web Report</h1><p>One command generates validation evidence, attack path replay, graph artifacts, student workflow guidance, grading output, a screencast, and a teachable web lesson.</p></header>
+<main>
+<section class="grid">
+  <div class="panel metric"><span>Core paths</span><strong>3</strong><p>P-A, P-B, and P-C are implemented and replayed.</p></div>
+  <div class="panel metric"><span>Graph</span><strong>15/15</strong><p>Nodes and edges in the deterministic attack graph.</p></div>
+  <div class="panel metric"><span>Telemetry</span><strong>23</strong><p>12 attack, 6 noise, 5 decoy events.</p></div>
+  <div class="panel metric"><span>Sample grade</span><strong>87.5%</strong><p>Auto-graded structured submission.</p></div>
+</section>
+<section><h2>Validated Core Paths</h2><div class="grid"><article class="card"><strong>P-A</strong><span>core-path-a</span><p>6 validated steps. Success: True</p></article><article class="card"><strong>P-B</strong><span>core-path-b</span><p>4 validated steps. Success: True</p></article><article class="card"><strong>P-C</strong><span>core-path-c</span><p>2 validated steps. Success: True</p></article></div></section>
+<section><h2>Student End-to-End Demonstration</h2>
+<ol>
+<li>Clone or open the repo, then run <code>cp .env.example .env</code>.</li>
+<li>Run <code>make doctor</code> and fix host readiness issues.</li>
+<li>Run <code>make seed</code> to create deterministic users, credentials, graph data, and telemetry.</li>
+<li>Run <code>make build PROFILE=core</code> and <code>make up PROFILE=core</code>.</li>
+<li>Open <a href="http://localhost:8088">http://localhost:8088</a> and use Mission Brief, Attack Graph, Timeline Replay, Telemetry Explorer, Control Optimizer, and Student Workspace.</li>
+<li>Run <code>make attack-check PROFILE=core</code> to safely replay all three implemented paths.</li>
+<li>Run <code>make logs-check PROFILE=core</code> to prove the expected telemetry exists with benign noise.</li>
+<li>Run <code>make report</code> and <code>make grade SUBMISSION=artifacts/submissions/sample_submission_valid.json</code>.</li>
+</ol>
+</section>
+<section><h2>Optional Profile Honesty</h2><p>The remaining declared paths are placeholders until the cloud, k8s, and identity profiles are implemented with services, telemetry, replay, graph data, and tests.</p><table><thead><tr><th>Path</th><th>Scenario</th><th>Profile</th><th>Status</th></tr></thead><tbody><tr><td>P-D</td><td>cloud-path-a</td><td>cloud</td><td>Placeholder profile path</td></tr><tr><td>P-I</td><td>identity-path-a</td><td>identity</td><td>Placeholder profile path</td></tr><tr><td>P-E</td><td>k8s-path-a</td><td>k8s</td><td>Placeholder profile path</td></tr></tbody></table></section>
+<section><h2>Learning Assessment</h2>
+<p>This range teaches attack graph reasoning rather than tool execution. Students must connect reachability, credentials, telemetry, MITRE technique mapping, business impact, controls, and residual risk. The current core is strong for exposure-management fundamentals. It should not be presented as a full cloud, k8s, or identity range until those profiles are built and tested.</p>
+</section>
+<section><h2>IoT and OT Extension</h2>
+<p>The same graph model can represent PLCs, HMIs, engineering workstations, historians, jump hosts, IoT gateways, firmware update services, and cloud device-management planes. A safe teaching extension should simulate protocols and logs, not attack real controllers. Useful node types include device, firmware, gateway, sensor, actuator, control_server, historian, and safety_system. Useful edge types include can_send_command, can_update_firmware, can_bridge_zone, can_read_telemetry, can_change_setpoint, and mitigated_by.</p>
+</section>
+<section><h2>Pipeline Evidence</h2><table><thead><tr><th>Command</th><th>Exit</th><th>Time</th></tr></thead><tbody><tr><td><code>/Users/rmallarapu/dev/week-4/.venv/bin/python scripts/doctor.py</code></td><td>0</td><td>0.34s</td></tr><tr><td><code>/Users/rmallarapu/dev/week-4/.venv/bin/python scripts/seed.py</code></td><td>0</td><td>0.05s</td></tr><tr><td><code>/Users/rmallarapu/dev/week-4/.venv/bin/python scripts/validate.py --profile core --write-report</code></td><td>0</td><td>0.04s</td></tr><tr><td><code>/Users/rmallarapu/dev/week-4/.venv/bin/python scripts/replay_attack.py --profile core</code></td><td>0</td><td>0.04s</td></tr><tr><td><code>/Users/rmallarapu/dev/week-4/.venv/bin/python scripts/validate.py --profile core --logs-only</code></td><td>0</td><td>0.04s</td></tr><tr><td><code>/Users/rmallarapu/dev/week-4/.venv/bin/python scripts/render_diagrams.py</code></td><td>0</td><td>0.32s</td></tr><tr><td><code>/Users/rmallarapu/dev/week-4/.venv/bin/python scripts/export_reports.py</code></td><td>0</td><td>0.04s</td></tr><tr><td><code>/Users/rmallarapu/dev/week-4/.venv/bin/python scripts/grade_submission.py --submission artifacts/submissions/sample_submission_valid.json</code></td><td>0</td><td>0.04s</td></tr><tr><td><code>/Users/rmallarapu/dev/week-4/.venv/bin/python scripts/render_decks.py</code></td><td>0</td><td>0.05s</td></tr><tr><td><code>/Users/rmallarapu/dev/week-4/.venv/bin/python scripts/package_student.py</code></td><td>0</td><td>0.42s</td></tr><tr><td><code>/Users/rmallarapu/dev/week-4/.venv/bin/python scripts/scoreboard.py start --format open-hunt</code></td><td>0</td><td>0.04s</td></tr><tr><td><code>node scripts/demo_screencast.mjs --url http://localhost:8088</code></td><td>1</td><td>9.6s</td></tr></tbody></table></section>
+</main></body></html>

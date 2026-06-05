@@ -1,0 +1,8 @@
+flowchart LR
+  studentbox -->|diagnostics_command_injection| web01
+  web01 -->|read_app_config| web01
+  web01 -->|app01_service_login| app01
+  app01 -->|read_database_connection| sql01
+  sql01 -->|access_backup_share| file01
+  file01 -->|prove_simulated_domain_backup| dc01
+  dc01 -->|reaches| payroll_records

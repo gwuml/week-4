@@ -1,0 +1,253 @@
+{
+  "artifacts": {
+    "attack_paths": "artifacts/attack_paths.json",
+    "demo_report": "artifacts/demo/demo-report.html",
+    "grade_report": "artifacts/reports/grade-report.json",
+    "lesson_site": "artifacts/demo/lesson-site/index.html",
+    "range_report": "artifacts/reports/range-validation-report.html",
+    "screencast": "artifacts/demo/screencast.html",
+    "web_report": "artifacts/demo/web-report.html"
+  },
+  "core_scenarios": 3,
+  "declared_scenarios": 6,
+  "gateway_health": {
+    "/api/health": {
+      "body": "{\"status\":\"ok\"}",
+      "ok": true,
+      "status": 200
+    },
+    "/health": {
+      "body": "{\"status\":\"healthy\",\"service\":\"edge-gateway\"}",
+      "ok": true,
+      "status": 200
+    }
+  },
+  "gateway_reachable": true,
+  "gateway_url": "http://localhost:8088",
+  "generated_at": "2026-06-04T19:21:04Z",
+  "grade": {
+    "control_bonus": 15,
+    "decoy_bonus": 5,
+    "details": [
+      {
+        "awarded": 20,
+        "id": "pa-1",
+        "possible": 20
+      },
+      {
+        "awarded": 20,
+        "id": "pa-2",
+        "possible": 20
+      },
+      {
+        "awarded": 20,
+        "id": "pa-3",
+        "possible": 20
+      },
+      {
+        "awarded": 20,
+        "id": "pa-4",
+        "possible": 20
+      },
+      {
+        "awarded": 20,
+        "id": "pa-5",
+        "possible": 20
+      },
+      {
+        "awarded": 20,
+        "id": "pa-6",
+        "possible": 20
+      }
+    ],
+    "false_penalty": 0,
+    "path_id": "P-A",
+    "percent": 87.5,
+    "possible": 160,
+    "scenario_id": "core-path-a",
+    "score": 140,
+    "submission": "artifacts/submissions/sample_submission_valid.json",
+    "team_id": "team-1"
+  },
+  "graph": {
+    "edges": 15,
+    "nodes": 15
+  },
+  "implemented_core_paths": [
+    {
+      "path_id": "P-A",
+      "scenario_id": "core-path-a",
+      "step_count": 6,
+      "success": true
+    },
+    {
+      "path_id": "P-B",
+      "scenario_id": "core-path-b",
+      "step_count": 4,
+      "success": true
+    },
+    {
+      "path_id": "P-C",
+      "scenario_id": "core-path-c",
+      "step_count": 2,
+      "success": true
+    }
+  ],
+  "optional_placeholders": [
+    {
+      "id": "cloud-path-a",
+      "path_id": "P-D",
+      "profile": "cloud"
+    },
+    {
+      "id": "identity-path-a",
+      "path_id": "P-I",
+      "profile": "identity"
+    },
+    {
+      "id": "k8s-path-a",
+      "path_id": "P-E",
+      "profile": "k8s"
+    }
+  ],
+  "pipeline_steps": [
+    {
+      "command": "/Users/rmallarapu/dev/week-4/.venv/bin/python scripts/doctor.py",
+      "name": "doctor",
+      "required": true,
+      "returncode": 0,
+      "seconds": 0.34,
+      "stderr": "",
+      "stdout": "doctor ok\n"
+    },
+    {
+      "command": "/Users/rmallarapu/dev/week-4/.venv/bin/python scripts/seed.py",
+      "name": "seed",
+      "required": true,
+      "returncode": 0,
+      "seconds": 0.05,
+      "stderr": "",
+      "stdout": "seeded LAB_SEED=apex-default-seed LAB_VARIANT=cohort-a\ntelemetry_events=23 graph_edges=15\n"
+    },
+    {
+      "command": "/Users/rmallarapu/dev/week-4/.venv/bin/python scripts/validate.py --profile core --write-report",
+      "name": "validate",
+      "required": true,
+      "returncode": 0,
+      "seconds": 0.04,
+      "stderr": "",
+      "stdout": "validation ok for profile=core\n"
+    },
+    {
+      "command": "/Users/rmallarapu/dev/week-4/.venv/bin/python scripts/replay_attack.py --profile core",
+      "name": "attack-check",
+      "required": true,
+      "returncode": 0,
+      "seconds": 0.04,
+      "stderr": "",
+      "stdout": "wrote /Users/rmallarapu/dev/week-4/artifacts/attack_paths.json mode=telemetry-contract ok=True\n"
+    },
+    {
+      "command": "/Users/rmallarapu/dev/week-4/.venv/bin/python scripts/validate.py --profile core --logs-only",
+      "name": "logs-check",
+      "required": true,
+      "returncode": 0,
+      "seconds": 0.04,
+      "stderr": "",
+      "stdout": "validation ok for profile=core\n"
+    },
+    {
+      "command": "/Users/rmallarapu/dev/week-4/.venv/bin/python scripts/render_diagrams.py",
+      "name": "render-diagrams",
+      "required": true,
+      "returncode": 0,
+      "seconds": 0.32,
+      "stderr": "",
+      "stdout": "diagrams written to /Users/rmallarapu/dev/week-4/artifacts/diagrams\n"
+    },
+    {
+      "command": "/Users/rmallarapu/dev/week-4/.venv/bin/python scripts/export_reports.py",
+      "name": "report",
+      "required": true,
+      "returncode": 0,
+      "seconds": 0.04,
+      "stderr": "",
+      "stdout": "reports written to /Users/rmallarapu/dev/week-4/artifacts/reports\n"
+    },
+    {
+      "command": "/Users/rmallarapu/dev/week-4/.venv/bin/python scripts/grade_submission.py --submission artifacts/submissions/sample_submission_valid.json",
+      "name": "grade",
+      "required": true,
+      "returncode": 0,
+      "seconds": 0.04,
+      "stderr": "",
+      "stdout": "score=140 possible=160 percent=87.5\n"
+    },
+    {
+      "command": "/Users/rmallarapu/dev/week-4/.venv/bin/python scripts/render_decks.py",
+      "name": "decks",
+      "required": true,
+      "returncode": 0,
+      "seconds": 0.05,
+      "stderr": "",
+      "stdout": "deck exports written to /Users/rmallarapu/dev/week-4/artifacts/decks\n"
+    },
+    {
+      "command": "/Users/rmallarapu/dev/week-4/.venv/bin/python scripts/package_student.py",
+      "name": "student-package",
+      "required": true,
+      "returncode": 0,
+      "seconds": 0.42,
+      "stderr": "",
+      "stdout": "student package written to /Users/rmallarapu/dev/week-4/artifacts/student-package/apex-range-student.zip\n"
+    },
+    {
+      "command": "/Users/rmallarapu/dev/week-4/.venv/bin/python scripts/scoreboard.py start --format open-hunt",
+      "name": "scoreboard",
+      "required": true,
+      "returncode": 0,
+      "seconds": 0.04,
+      "stderr": "",
+      "stdout": "1 team-1 140\n"
+    },
+    {
+      "command": "node scripts/demo_screencast.mjs --url http://localhost:8088",
+      "name": "screencast",
+      "required": false,
+      "returncode": 1,
+      "seconds": 9.6,
+      "stderr": "node:internal/modules/run_main:107\n    triggerUncaughtException(\n    ^\n\nlocator.click: Timeout 8000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Environment Map' })\u001b[22m\n\n    at clickScreen (/Users/rmallarapu/dev/week-4/scripts/demo_screencast.mjs:36:51)\n    at /Users/rmallarapu/dev/week-4/scripts/demo_screencast.mjs:42:7 {\n  name: 'TimeoutError'\n}\n\nNode.js v25.9.0\n",
+      "stdout": ""
+    }
+  ],
+  "telemetry": {
+    "attack": 12,
+    "decoy": 5,
+    "events": 23,
+    "noise": 6
+  },
+  "title": "APEX Range Attack Graph Lecture Demonstration",
+  "validation": {
+    "errors": [],
+    "ok": true,
+    "profile": "core",
+    "telemetry_fields": [
+      "event_id",
+      "timestamp",
+      "run_id",
+      "variant",
+      "host",
+      "service",
+      "event_type",
+      "actor",
+      "source",
+      "target",
+      "action",
+      "result",
+      "attack_path_id",
+      "mitre",
+      "message",
+      "evidence_ref"
+    ]
+  }
+}

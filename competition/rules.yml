@@ -1,0 +1,40 @@
+version: 1
+name: "APEX Path Hunt"
+scoreboard_mode: server_validated
+competition_grade_cap_percent: 10
+persistence:
+  survives_reset: true
+  removed_by:
+    - "make clean"
+    - "make reset-scores"
+scoring:
+  full_path_base: 120
+  difficulty_multiplier: 20
+  validated_step: 15
+  telemetry_evidence_ref: 10
+  mitre_correct: 8
+  decoy_dead_end: 20
+  false_claim_penalty: -25
+  control_breaks_path_bonus: 30
+  residual_risk_bonus: 25
+  first_to_find_bonus: 15
+  crown_jewel_siege_contribution: 10
+validation:
+  require_graph_edge: true
+  require_matching_telemetry: true
+  require_scenario_step: true
+  require_team_variant: true
+  reject_cross_team_evidence: true
+arena:
+  widgets:
+    - leaderboard
+    - global_attack_graph
+    - crown_jewel_shields
+    - mitre_coverage_heatmap
+    - latest_validated_path_ticker
+    - countdown_timer
+convergence:
+  command: "make converge"
+  union_validated_subgraphs: true
+  show_max_betweenness_mitigation: true
+  show_best_control_per_dollar: true

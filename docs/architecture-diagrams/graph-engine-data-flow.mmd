@@ -1,0 +1,9 @@
+flowchart LR
+  Scenarios[scenarios yaml] --> ScenarioEngine[scenario-engine]
+  Seeds[seed edge and control data] --> GraphEngine[graph-engine]
+  ScenarioEngine --> GraphEngine
+  Telemetry[loghub events] --> GraphEngine
+  GraphEngine --> Paths[path rankings]
+  GraphEngine --> Risk[residual risk]
+  GraphEngine --> Controls[control optimization]
+  GraphEngine --> Reports[report-engine]

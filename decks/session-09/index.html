@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>APEX Session 09: Cloud Attack Paths</title>
+  <link rel="stylesheet" href="../vendor/reveal/reveal.css">
+  <link rel="stylesheet" href="../theme/apex-hud.css">
+</head>
+<body>
+  <div class="reveal apex-hud"><div class="slides">
+    <section data-apex-segment="opening">
+      <h1>Session 09</h1>
+      <h2>Cloud Attack Paths</h2>
+      <p>Module 09: Cloud Attack Paths</p>
+      <aside class="notes">Open with the crown jewel question. Tell students that every claim today needs an edge, evidence, MITRE technique, root cause, and control.</aside>
+    </section>
+    <section>
+      <h2>Operating Question</h2>
+      <p>Which reachable crown jewel matters, and which graph edges make it reachable?</p>
+      <aside class="notes">Speak slowly here. Make the target analytical standard explicit before showing any live interface.</aside>
+    </section>
+    <section>
+      <h2>Path Focus</h2>
+      <ul><li><code>P-D</code>: cloud bucket to access key to secret to deploy token to app01 to sql01</li></ul>
+      <aside class="notes">Name the path IDs exactly. Remind students that path IDs are stable contracts in scenarios.</aside>
+    </section>
+    <section>
+      <h2>Live Platform Cue</h2>
+      <p>Open <strong>Attack Graph</strong>. Use the cloud profile view to connect bucket exposure to app reachability.</p>
+      <aside class="notes">[Demo] Open the named screen. Select the relevant path. Click the first edge and read the evidence reference aloud.</aside>
+    </section>
+    <section>
+      <h2>Stop and Think</h2>
+      <p>What does the highlighted evidence prove, and what would still be an assumption?</p>
+      <aside class="notes">[Question] Pull one checkpoint item from question-banks/module-09.yml. Wait for a complete sentence before advancing.</aside>
+    </section>
+    <section>
+      <h2>Lab Deliverable</h2>
+      <ul>
+        <li>One validated edge or path claim</li>
+        <li>One evidence reference</li>
+        <li>One MITRE mapping with rationale</li>
+        <li>One control and residual risk statement</li>
+      </ul>
+      <aside class="notes">Set the lab timer. Tell teams to submit less but prove it better.</aside>
+    </section>
+    <section>
+      <h2>Board Pressure</h2>
+      <p>Defend the finding as a business exposure, not only a technical sequence.</p>
+      <aside class="notes">Ask a board defense item from the module bank. Challenge unsupported leaps and reward dead end classification.</aside>
+    </section>
+  </div></div>
+  <script src="../vendor/reveal/reveal.js"></script>
+  <script src="../vendor/reveal/plugin/notes/notes.js"></script>
+  <script>Reveal.initialize({ hash: true, controls: true, progress: true, slideNumber: true, plugins: [ RevealNotes ] });</script>
+</body>
+</html>

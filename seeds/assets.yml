@@ -1,0 +1,86 @@
+{
+  "hosts": [
+    {
+      "id": "studentbox",
+      "networks": [
+        "dmz"
+      ],
+      "role": "attacker_workstation",
+      "type": "host"
+    },
+    {
+      "id": "web01",
+      "networks": [
+        "dmz",
+        "appnet"
+      ],
+      "role": "public_web",
+      "type": "host"
+    },
+    {
+      "id": "app01",
+      "networks": [
+        "appnet",
+        "datanet"
+      ],
+      "role": "business_app",
+      "type": "host"
+    },
+    {
+      "id": "sql01",
+      "networks": [
+        "datanet"
+      ],
+      "role": "database",
+      "type": "host"
+    },
+    {
+      "id": "file01",
+      "networks": [
+        "datanet",
+        "identity"
+      ],
+      "role": "file_backup",
+      "type": "host"
+    },
+    {
+      "id": "dc01",
+      "networks": [
+        "identity"
+      ],
+      "role": "simulated_domain_controller",
+      "type": "host"
+    },
+    {
+      "id": "gitea",
+      "networks": [
+        "devnet",
+        "appnet"
+      ],
+      "role": "source_control",
+      "type": "host"
+    },
+    {
+      "id": "ci01",
+      "networks": [
+        "devnet",
+        "appnet",
+        "datanet"
+      ],
+      "role": "ci_bridge",
+      "type": "host"
+    }
+  ],
+  "services": [
+    "edge-gateway",
+    "apex-ui",
+    "apex-api",
+    "scenario-engine",
+    "graph-engine",
+    "report-engine",
+    "scoreboard",
+    "loghub",
+    "postgres",
+    "redis"
+  ]
+}

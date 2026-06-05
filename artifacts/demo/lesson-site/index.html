@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>APEX Attack Graph Lesson</title><style>
+    body{margin:0;background:#0A0E14;color:#E6EDF3;font-family:Inter,Arial,sans-serif}
+    nav{position:sticky;top:0;background:#0D131C;border-bottom:1px solid #1D2938;padding:12px 28px;display:flex;gap:14px;z-index:5}
+    nav a{color:#27D3C3;text-decoration:none;font-weight:700}section{min-height:72vh;padding:56px 8vw;border-bottom:1px solid #1D2938}
+    h1{font-size:48px;margin:0 0 12px}h2{font-size:32px;margin:0 0 12px}p,li{max-width:900px;color:#A7B8CA;line-height:1.6}
+    .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:20px}.card{background:#0D131C;border:1px solid #1D2938;padding:18px}
+    .card strong{color:#D85CFF;font-size:24px}.step{font-family:'JetBrains Mono',monospace;color:#E6EDF3;background:#121A26;border-left:3px solid #27D3C3;padding:12px;margin:10px 0}
+    .callout{background:#121A26;border:1px solid #244556;padding:18px;margin-top:20px}
+    </style></head>
+<body>
+<nav><a href="#brief">Brief</a><a href="#build">Build</a><a href="#paths">Paths</a><a href="#evidence">Evidence</a><a href="#controls">Controls</a><a href="#iotot">IoT OT</a></nav>
+<section id="brief"><h1>Attack Graphs Are Exposure Stories</h1><p>APEX Range teaches students to explain why a crown jewel is reachable, what telemetry proves it, what root cause created the path, and which controls change the graph.</p><div class="callout">Instructor cue: do not start with a tool. Start with the business question: what can reach payroll records and why?</div></section>
+<section id="build"><h2>Build and Start</h2><div class="step">cp .env.example .env</div><div class="step">make doctor</div><div class="step">make seed</div><div class="step">make build PROFILE=core</div><div class="step">make up PROFILE=core</div><p>Students open http://localhost:8088 and work through the platform screens rather than a notebook.</p></section>
+<section id="paths"><h2>Three Implemented Core Paths</h2><div class="cards"><article class="card"><strong>P-A</strong><p>core-path-a: 6 replayed steps.</p></article><article class="card"><strong>P-B</strong><p>core-path-b: 4 replayed steps.</p></article><article class="card"><strong>P-C</strong><p>core-path-c: 2 replayed steps.</p></article></div><p>Each path has declared steps, replay expectations, telemetry requirements, graph edges, MITRE tags, root causes, controls, and scoring weights.</p></section>
+<section id="evidence"><h2>Evidence-Based Validation</h2><p>Run <code>make attack-check PROFILE=core</code> and <code>make logs-check PROFILE=core</code>. The system validates the path and then proves that the expected victim-side telemetry exists.</p></section>
+<section id="controls"><h2>Controls Change the Graph</h2><p>Use the Control Optimizer to remove edges and recompute residual risk. The teaching point is that defense optimizes graph structure, not isolated alerts.</p></section>
+<section id="iotot"><h2>Connecting to IoT and OT</h2><p>IoT and OT can be modeled as graph extensions. Add simulated devices, gateways, engineering stations, historians, firmware services, trust zones, and safety constraints. Keep exploitation simulated and local. Teach blast radius, unsafe trust, remote maintenance exposure, weak firmware governance, and monitoring gaps.</p></section>
+</body></html>

@@ -1,0 +1,17 @@
+[
+  {
+    "business_impact": 5,
+    "data": "simulated payroll records",
+    "id": "payroll_records"
+  },
+  {
+    "business_impact": 4,
+    "data": "simulated customer order records",
+    "id": "customer_orders"
+  },
+  {
+    "business_impact": 4,
+    "data": "simulated identity proof",
+    "id": "identity_admin_proof"
+  }
+]

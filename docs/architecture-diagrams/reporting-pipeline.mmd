@@ -1,0 +1,9 @@
+flowchart LR
+  Submission[student submission] --> API[apex-api]
+  Telemetry[telemetry evidence] --> API
+  Graph[graph outputs] --> API
+  API --> Templates[React report templates]
+  Templates --> HTML[HTML report]
+  Templates --> PDF[PDF via Playwright]
+  Templates --> JSON[JSON export]
+  Templates --> Markdown[Markdown export]

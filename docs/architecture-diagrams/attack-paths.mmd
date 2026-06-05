@@ -1,0 +1,4 @@
+flowchart LR
+  studentbox --> web01 --> app01 --> sql01 --> file01 --> backup[simulated domain backup] --> dc01
+  gitea --> ci01 --> app01
+  file01 --> backup

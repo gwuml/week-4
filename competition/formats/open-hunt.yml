@@ -1,0 +1,21 @@
+format: open-hunt
+name: "Open Path Hunt"
+deployment_pattern: "Mode C Pattern B"
+objective: "Discover and validate as many distinct viable paths as possible while correctly flagging decoys."
+timebox_minutes: 150
+team_isolation:
+  compose_project_per_team: true
+  subnet_offset_per_team: true
+  variant_seed_per_team: true
+allowed_paths:
+  - P-A
+  - P-B
+  - P-C
+  - P-D
+  - P-E
+score_weights:
+  breadth: 0.45
+  evidence_quality: 0.25
+  precision: 0.15
+  control_reasoning: 0.15
+win_condition: "Highest deterministic score after penalties and validation."

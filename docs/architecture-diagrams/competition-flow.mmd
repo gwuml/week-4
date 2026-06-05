@@ -1,0 +1,8 @@
+flowchart LR
+  Start[competition-start] --> Teams[team ranges or personas]
+  Teams --> Validate[server-validated claims]
+  Validate --> Score[scoreboard]
+  Score --> Arena[Arena view]
+  Arena --> Converge[make converge]
+  Converge --> GlobalGraph[merged exposure graph]
+  GlobalGraph --> Controls[control discussion]

@@ -1,0 +1,70 @@
+{
+  "claimed_path_id": "P-A",
+  "controls": [
+    "patch_web01",
+    "service_account_vaulting",
+    "restrict_backup_share_acl"
+  ],
+  "decoys": [
+    "pa-d1"
+  ],
+  "residual_risk": 0.0,
+  "scenario_id": "core-path-a",
+  "steps": [
+    {
+      "action": "diagnostics_command_injection",
+      "evidence_ref": "web01/diagnostics.jsonl#0007",
+      "id": "pa-1",
+      "mitre": [
+        "T1190"
+      ],
+      "root_cause": "insecure public diagnostics endpoint"
+    },
+    {
+      "action": "read_app_config",
+      "evidence_ref": "web01/access.jsonl#0008",
+      "id": "pa-2",
+      "mitre": [
+        "T1552.001"
+      ],
+      "root_cause": "plaintext reused service credential"
+    },
+    {
+      "action": "app01_service_login",
+      "evidence_ref": "app01/auth.jsonl#0009",
+      "id": "pa-3",
+      "mitre": [
+        "T1078"
+      ],
+      "root_cause": "credential reuse across trust boundary"
+    },
+    {
+      "action": "read_database_connection",
+      "evidence_ref": "sql01/query.jsonl#0010",
+      "id": "pa-4",
+      "mitre": [
+        "T1213"
+      ],
+      "root_cause": "application role can read sensitive metadata"
+    },
+    {
+      "action": "access_backup_share",
+      "evidence_ref": "file01/share.jsonl#0011",
+      "id": "pa-5",
+      "mitre": [
+        "T1552"
+      ],
+      "root_cause": "overbroad backup share permission"
+    },
+    {
+      "action": "prove_simulated_domain_backup",
+      "evidence_ref": "dc01/access.jsonl#0012",
+      "id": "pa-6",
+      "mitre": [
+        "T1003.003"
+      ],
+      "root_cause": "domain backup grants simulated administrative proof"
+    }
+  ],
+  "team_id": "team-1"
+}

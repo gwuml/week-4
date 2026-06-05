@@ -1,0 +1,67 @@
+{
+  "crown_jewel": "customer_orders",
+  "crown_jewel_value": 4,
+  "decoys": [
+    {
+      "flag_value": "decoy:public-pod-readonly-token",
+      "id": "pe-d1",
+      "looks_like": "service_account_token",
+      "penalty_if_claimed_as_path": 10,
+      "reality": "read only placeholder",
+      "target": "public_pod"
+    }
+  ],
+  "difficulty": 4,
+  "entry": "public_pod",
+  "id": "k8s-path-a",
+  "name": "Kubernetes placeholder path",
+  "path_id": "P-E",
+  "persona": "k8s",
+  "preconditions": [
+    {
+      "service": "k3s",
+      "state": "profile-disabled"
+    }
+  ],
+  "profile": "k8s",
+  "steps": [
+    {
+      "action": "inspect_k8s_placeholder",
+      "artifact": {
+        "ref": "k8s_secret",
+        "type": "k8s_resource"
+      },
+      "breaks_with": "k8s_rbac_hardening",
+      "expected_graph_edges": [
+        {
+          "from": "public_pod",
+          "to": "k8s_secret",
+          "type": "can_read"
+        }
+      ],
+      "expected_telemetry": [
+        {
+          "action": "k8s_profile_placeholder",
+          "event_type": "placeholder",
+          "file": "loghub/events.jsonl"
+        }
+      ],
+      "id": "pe-1",
+      "mitre": [
+        "T1613"
+      ],
+      "replay": {
+        "expect_substring": "k8s profile disabled",
+        "method": "simulated",
+        "request": "PROFILE k8s placeholder"
+      },
+      "root_cause": "optional k8s profile not enabled in core",
+      "score": {
+        "mitre_correct": 0,
+        "step": 0,
+        "telemetry_evidence": 0
+      },
+      "target": "public_pod"
+    }
+  ]
+}

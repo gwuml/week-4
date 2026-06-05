@@ -1,0 +1,53 @@
+{
+  "lab_seed": "apex-default-seed",
+  "lab_variant": "cohort-a",
+  "networks": [
+    {
+      "cidr": "10.10.0.0/24",
+      "internal": false,
+      "name": "edge_net"
+    },
+    {
+      "cidr": "10.10.10.0/24",
+      "internal": true,
+      "name": "dmz"
+    },
+    {
+      "cidr": "10.10.20.0/24",
+      "internal": true,
+      "name": "appnet"
+    },
+    {
+      "cidr": "10.10.30.0/24",
+      "internal": true,
+      "name": "datanet"
+    },
+    {
+      "cidr": "10.10.40.0/24",
+      "internal": true,
+      "name": "identity"
+    },
+    {
+      "cidr": "10.10.50.0/24",
+      "internal": true,
+      "name": "devnet"
+    },
+    {
+      "cidr": "10.10.60.0/24",
+      "internal": true,
+      "name": "mgmt"
+    },
+    {
+      "cidr": "10.10.70.0/24",
+      "internal": true,
+      "name": "cloudsim"
+    },
+    {
+      "cidr": "10.10.80.0/24",
+      "internal": true,
+      "name": "k8snet"
+    }
+  ],
+  "profile": "core",
+  "run_id": "4228835293d8ed7d"
+}

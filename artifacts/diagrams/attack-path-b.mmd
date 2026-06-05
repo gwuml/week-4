@@ -1,0 +1,6 @@
+flowchart LR
+  gitea -->|read_repository_secret| gitea
+  gitea -->|trigger_ci_job| ci01
+  ci01 -->|deploy_to_app01| app01
+  app01 -->|query_customer_orders| sql01
+  sql01 -->|reaches| customer_orders

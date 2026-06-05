@@ -1,0 +1,51 @@
+{
+  "url": "http://localhost:8088",
+  "video": "apex-demo.webm",
+  "frames": [
+    {
+      "name": "01-mission-brief",
+      "title": "Mission Brief",
+      "file": "screenshots/01-mission-brief.png"
+    },
+    {
+      "name": "02-environment-map",
+      "title": "Environment Map",
+      "file": "screenshots/02-environment-map.png"
+    },
+    {
+      "name": "03-attack-graph",
+      "title": "Attack Graph",
+      "file": "screenshots/03-attack-graph.png"
+    },
+    {
+      "name": "04-timeline-replay",
+      "title": "Timeline Replay",
+      "file": "screenshots/04-timeline-replay.png"
+    },
+    {
+      "name": "05-telemetry-explorer",
+      "title": "Telemetry Explorer",
+      "file": "screenshots/05-telemetry-explorer.png"
+    },
+    {
+      "name": "06-control-optimizer",
+      "title": "Control Optimizer",
+      "file": "screenshots/06-control-optimizer.png"
+    },
+    {
+      "name": "07-student-workspace",
+      "title": "Student Workspace",
+      "file": "screenshots/07-student-workspace.png"
+    },
+    {
+      "name": "08-arena",
+      "title": "Arena",
+      "file": "screenshots/08-arena.png"
+    },
+    {
+      "name": "09-teleprompter",
+      "title": "Teleprompter",
+      "file": "screenshots/09-teleprompter.png"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "name": "apex-range-ui-workspace",
+  "private": true,
+  "version": "0.1.0",
+  "workspaces": [
+    "services/apex-ui"
+  ],
+  "scripts": {
+    "build": "npm --workspace @apex/apex-ui run build",
+    "dev": "npm --workspace @apex/apex-ui run dev",
+    "typecheck": "npm --workspace @apex/apex-ui run typecheck",
+    "ui-check": "playwright test",
+    "test:ui": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.56.1"
+  }
+}

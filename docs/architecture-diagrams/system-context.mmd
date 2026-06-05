@@ -1,0 +1,11 @@
+flowchart LR
+  Instructor --> Edge[edge-gateway]
+  Student --> Edge
+  Edge --> UI[apex-ui]
+  Edge --> API[apex-api]
+  API --> Scenario[scenario-engine]
+  API --> Graph[graph-engine]
+  API --> Reports[report-engine]
+  API --> Scoreboard[scoreboard]
+  Enterprise[simulated enterprise] --> Loghub[loghub]
+  Loghub --> API

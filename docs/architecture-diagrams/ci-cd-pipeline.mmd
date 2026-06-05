@@ -1,0 +1,9 @@
+flowchart LR
+  PR[Pull request] --> Lint[lint-unit]
+  PR --> Core[core-integration]
+  PR --> UI[ui-tests]
+  PR --> Teach[teaching-build]
+  Lint --> Result[status]
+  Core --> Artifacts[validation artifacts]
+  UI --> Screenshots[screenshots on failure]
+  Teach --> Decks[deck exports]

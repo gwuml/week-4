@@ -1,0 +1,22 @@
+name: core-integration
+on:
+  workflow_dispatch:
+jobs:
+  core:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: make doctor
+      - run: make seed
+      - run: make validate PROFILE=core
+      - run: make attack-check PROFILE=core
+      - run: make logs-check PROFILE=core
+      - run: make report
+      - uses: actions/upload-artifact@v4
+        with:
+          name: apex-core-artifacts
+          path: artifacts/

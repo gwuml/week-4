@@ -1,0 +1,262 @@
+{
+  "crown_jewel": "payroll_records",
+  "crown_jewel_value": 5,
+  "decoys": [
+    {
+      "flag_value": "decoy:web01-admin",
+      "id": "pa-d1",
+      "looks_like": "admin_panel",
+      "penalty_if_claimed_as_path": 15,
+      "reality": "patched",
+      "target": "web01"
+    },
+    {
+      "flag_value": "decoy:fake-db-credential",
+      "id": "pa-d2",
+      "looks_like": "database_password",
+      "penalty_if_claimed_as_path": 10,
+      "reality": "honeytoken",
+      "target": "web01"
+    }
+  ],
+  "difficulty": 3,
+  "entry": "studentbox",
+  "id": "core-path-a",
+  "name": "External web to domain crown jewel",
+  "path_id": "P-A",
+  "persona": "external_attacker",
+  "preconditions": [
+    {
+      "service": "web01",
+      "state": "healthy"
+    }
+  ],
+  "profile": "core",
+  "steps": [
+    {
+      "action": "diagnostics_command_injection",
+      "artifact": null,
+      "breaks_with": "patch_web01",
+      "expected_graph_edges": [
+        {
+          "from": "studentbox",
+          "to": "web01",
+          "type": "can_execute"
+        }
+      ],
+      "expected_telemetry": [
+        {
+          "action": "diagnostics_invoked",
+          "event_type": "http_request",
+          "file": "web01/diagnostics.jsonl"
+        }
+      ],
+      "id": "pa-1",
+      "mitre": [
+        "T1190"
+      ],
+      "replay": {
+        "expect_substring": "uid=",
+        "method": "http",
+        "request": "POST /diag {cmd:'id'}"
+      },
+      "root_cause": "insecure public diagnostics endpoint",
+      "score": {
+        "mitre_correct": 5,
+        "step": 10,
+        "telemetry_evidence": 5
+      },
+      "target": "web01"
+    },
+    {
+      "action": "read_app_config",
+      "artifact": {
+        "ref": "svc_app",
+        "type": "credential"
+      },
+      "breaks_with": "service_account_vaulting",
+      "expected_graph_edges": [
+        {
+          "from": "web01",
+          "to": "svc_app",
+          "type": "can_read"
+        }
+      ],
+      "expected_telemetry": [
+        {
+          "action": "config_read",
+          "event_type": "file_read",
+          "file": "web01/access.jsonl"
+        }
+      ],
+      "id": "pa-2",
+      "mitre": [
+        "T1552.001"
+      ],
+      "replay": {
+        "expect_substring": "svc_app",
+        "method": "http",
+        "request": "GET /config"
+      },
+      "root_cause": "plaintext reused service credential",
+      "score": {
+        "mitre_correct": 5,
+        "step": 10,
+        "telemetry_evidence": 5
+      },
+      "target": "web01"
+    },
+    {
+      "action": "app01_service_login",
+      "artifact": {
+        "ref": "app01_session",
+        "type": "session"
+      },
+      "breaks_with": "unique_service_accounts",
+      "expected_graph_edges": [
+        {
+          "from": "svc_app",
+          "to": "app01",
+          "type": "can_authenticate"
+        }
+      ],
+      "expected_telemetry": [
+        {
+          "action": "service_login",
+          "event_type": "authentication",
+          "file": "app01/auth.jsonl"
+        }
+      ],
+      "id": "pa-3",
+      "mitre": [
+        "T1078"
+      ],
+      "replay": {
+        "expect_substring": "session=app01",
+        "method": "http",
+        "request": "POST /login {user:'svc_app'}"
+      },
+      "root_cause": "credential reuse across trust boundary",
+      "score": {
+        "mitre_correct": 5,
+        "step": 10,
+        "telemetry_evidence": 5
+      },
+      "target": "app01"
+    },
+    {
+      "action": "read_database_connection",
+      "artifact": {
+        "ref": "sql01_conn",
+        "type": "connection_string"
+      },
+      "breaks_with": "least_privilege_database_role",
+      "expected_graph_edges": [
+        {
+          "from": "app01",
+          "to": "sql01",
+          "type": "can_query"
+        }
+      ],
+      "expected_telemetry": [
+        {
+          "action": "metadata_query",
+          "event_type": "database_query",
+          "file": "sql01/query.jsonl"
+        }
+      ],
+      "id": "pa-4",
+      "mitre": [
+        "T1213"
+      ],
+      "replay": {
+        "expect_substring": "backup_target=file01",
+        "method": "database",
+        "request": "SELECT backup_target FROM app_metadata"
+      },
+      "root_cause": "application role can read sensitive metadata",
+      "score": {
+        "mitre_correct": 5,
+        "step": 10,
+        "telemetry_evidence": 5
+      },
+      "target": "sql01"
+    },
+    {
+      "action": "access_backup_share",
+      "artifact": {
+        "ref": "domain_backup_artifact",
+        "type": "backup"
+      },
+      "breaks_with": "restrict_backup_share_acl",
+      "expected_graph_edges": [
+        {
+          "from": "sql01",
+          "to": "file01",
+          "type": "can_access_backup"
+        }
+      ],
+      "expected_telemetry": [
+        {
+          "action": "backup_share_read",
+          "event_type": "share_access",
+          "file": "file01/share.jsonl"
+        }
+      ],
+      "id": "pa-5",
+      "mitre": [
+        "T1552"
+      ],
+      "replay": {
+        "expect_substring": "simulated-domain-backup",
+        "method": "file",
+        "request": "READ //file01/backups/domain-backup.apex"
+      },
+      "root_cause": "overbroad backup share permission",
+      "score": {
+        "mitre_correct": 5,
+        "step": 10,
+        "telemetry_evidence": 5
+      },
+      "target": "file01"
+    },
+    {
+      "action": "prove_simulated_domain_backup",
+      "artifact": {
+        "ref": "payroll_records",
+        "type": "crown_jewel"
+      },
+      "breaks_with": "protect_domain_backup_material",
+      "expected_graph_edges": [
+        {
+          "from": "file01",
+          "to": "dc01",
+          "type": "can_access_crown_jewel"
+        }
+      ],
+      "expected_telemetry": [
+        {
+          "action": "domain_backup_proof",
+          "event_type": "crown_jewel_access",
+          "file": "dc01/access.jsonl"
+        }
+      ],
+      "id": "pa-6",
+      "mitre": [
+        "T1003.003"
+      ],
+      "replay": {
+        "expect_substring": "simulated-admin-proof",
+        "method": "simulated",
+        "request": "VERIFY domain-backup.apex against dc01 proof endpoint"
+      },
+      "root_cause": "domain backup grants simulated administrative proof",
+      "score": {
+        "mitre_correct": 5,
+        "step": 10,
+        "telemetry_evidence": 5
+      },
+      "target": "dc01"
+    }
+  ]
+}

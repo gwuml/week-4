@@ -1,0 +1,67 @@
+{
+  "crown_jewel": "customer_orders",
+  "crown_jewel_value": 4,
+  "decoys": [
+    {
+      "flag_value": "decoy:public-empty-bucket",
+      "id": "pd-d1",
+      "looks_like": "cloud_bucket",
+      "penalty_if_claimed_as_path": 10,
+      "reality": "empty placeholder",
+      "target": "cloud_bucket"
+    }
+  ],
+  "difficulty": 4,
+  "entry": "cloud_bucket",
+  "id": "cloud-path-a",
+  "name": "Cloud placeholder path",
+  "path_id": "P-D",
+  "persona": "cloud",
+  "preconditions": [
+    {
+      "service": "localstack",
+      "state": "profile-disabled"
+    }
+  ],
+  "profile": "cloud",
+  "steps": [
+    {
+      "action": "inspect_cloud_placeholder",
+      "artifact": {
+        "ref": "cloud_deploy_token",
+        "type": "token"
+      },
+      "breaks_with": "cloud_secret_rotation",
+      "expected_graph_edges": [
+        {
+          "from": "cloud_bucket",
+          "to": "cloud_deploy_token",
+          "type": "can_read"
+        }
+      ],
+      "expected_telemetry": [
+        {
+          "action": "cloud_profile_placeholder",
+          "event_type": "placeholder",
+          "file": "loghub/events.jsonl"
+        }
+      ],
+      "id": "pd-1",
+      "mitre": [
+        "T1552.005"
+      ],
+      "replay": {
+        "expect_substring": "cloud profile disabled",
+        "method": "simulated",
+        "request": "PROFILE cloud placeholder"
+      },
+      "root_cause": "optional cloud profile not enabled in core",
+      "score": {
+        "mitre_correct": 0,
+        "step": 0,
+        "telemetry_evidence": 0
+      },
+      "target": "cloud_bucket"
+    }
+  ]
+}

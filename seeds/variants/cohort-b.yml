@@ -1,0 +1,6 @@
+{
+  "flag_prefix": "APEX{cohort-b:",
+  "id": "cohort-b",
+  "secret_salt": "b53acc5f2ae9a057",
+  "telemetry_jitter": "cf880d01"
+}

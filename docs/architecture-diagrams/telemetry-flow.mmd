@@ -1,0 +1,11 @@
+flowchart LR
+  web01 --> Logs[generated logs]
+  app01 --> Logs
+  sql01 --> Logs
+  file01 --> Logs
+  dc01 --> Logs
+  gitea --> Logs
+  ci01 --> Logs
+  Logs --> loghub
+  loghub --> apex-api
+  apex-api --> UI[Timeline Replay]

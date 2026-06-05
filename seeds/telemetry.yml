@@ -1,0 +1,26 @@
+{
+  "noise_model": {
+    "background_events": 6,
+    "label": "event_class",
+    "signal_to_noise_floor": "10 attack events to 6 benign events in core seed",
+    "variant": "cohort-a"
+  },
+  "schema_fields": [
+    "event_id",
+    "timestamp",
+    "run_id",
+    "variant",
+    "host",
+    "service",
+    "event_type",
+    "actor",
+    "source",
+    "target",
+    "action",
+    "result",
+    "attack_path_id",
+    "mitre",
+    "message",
+    "evidence_ref"
+  ]
+}

@@ -1,0 +1,47 @@
+module: 15
+title: "Control Optimization"
+primary_path: "P-A"
+cold_call:
+  - id: m15-cc1
+    concept: control_optimization
+    difficulty: 1
+    prompt: "What is the first thing you must prove before claiming control optimization changes risk?"
+    expected: "A concrete graph edge with supporting evidence."
+  - id: m15-cc2
+    concept: control_optimization
+    difficulty: 1
+    prompt: "Which crown jewel question should frame control optimization?"
+    expected: "Which business asset becomes reachable and why it matters."
+discussion:
+  - id: m15-ds1
+    concept: control_optimization
+    difficulty: 3
+    prompt: "When does evidence for control optimization become strong enough to brief a board?"
+    facilitator_note: "Push students to distinguish access, reachability, authentication, data exposure, and business impact."
+  - id: m15-ds2
+    concept: control_optimization
+    difficulty: 3
+    prompt: "What would make a visually plausible P-A finding a false positive?"
+    facilitator_note: "Push students to distinguish access, reachability, authentication, data exposure, and business impact."
+checkpoint:
+  - id: m15-cp1
+    concept: control_optimization
+    difficulty: 4
+    prompt: "A team has one telemetry event and one graph edge for P-A. What must they add before submission?"
+    expected_reasoning: "They must add edge semantics, MITRE rationale, root cause, and a control proposal."
+  - id: m15-cp2
+    concept: control_optimization
+    difficulty: 4
+    prompt: "The shortest path is not the highest risk path. How can that be true in control optimization?"
+    expected_reasoning: "Impact, likelihood, exposure factor, and detectability can outweigh path length."
+board_defense:
+  - id: m15-bd1
+    concept: control_optimization
+    difficulty: 5
+    prompt: "Your recommended control does not remove every P-A route. Why is it still the right first investment?"
+    expected_answer: "A strong answer cites evidence, business impact, control effect, residual risk, and known limitations."
+  - id: m15-bd2
+    concept: control_optimization
+    difficulty: 5
+    prompt: "Convince the board that your control optimization finding is not only a lab artifact."
+    expected_answer: "A strong answer cites evidence, business impact, control effect, residual risk, and known limitations."

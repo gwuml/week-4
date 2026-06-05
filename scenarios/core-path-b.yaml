@@ -1,0 +1,189 @@
+{
+  "crown_jewel": "customer_orders",
+  "crown_jewel_value": 4,
+  "decoys": [
+    {
+      "flag_value": "decoy:expired-deploy-token",
+      "id": "pb-d1",
+      "looks_like": "deploy_token",
+      "penalty_if_claimed_as_path": 10,
+      "reality": "expired",
+      "target": "gitea"
+    },
+    {
+      "flag_value": "decoy:dead-end-service-account",
+      "id": "pb-d2",
+      "looks_like": "service_account",
+      "penalty_if_claimed_as_path": 10,
+      "reality": "no reachable grants",
+      "target": "ci01"
+    }
+  ],
+  "difficulty": 3,
+  "entry": "gitea",
+  "id": "core-path-b",
+  "name": "Source code to database crown jewel",
+  "path_id": "P-B",
+  "persona": "developer",
+  "preconditions": [
+    {
+      "service": "gitea",
+      "state": "healthy"
+    }
+  ],
+  "profile": "core",
+  "steps": [
+    {
+      "action": "read_repository_secret",
+      "artifact": {
+        "ref": "ci_deploy_token",
+        "type": "token"
+      },
+      "breaks_with": "secret_scanning_and_rotation",
+      "expected_graph_edges": [
+        {
+          "from": "gitea",
+          "to": "ci_deploy_token",
+          "type": "can_read"
+        }
+      ],
+      "expected_telemetry": [
+        {
+          "action": "repository_secret_read",
+          "event_type": "repository_access",
+          "file": "gitea/audit.jsonl"
+        }
+      ],
+      "id": "pb-1",
+      "mitre": [
+        "T1552.001"
+      ],
+      "replay": {
+        "expect_substring": "ci_deploy_token",
+        "method": "api",
+        "request": "GET /repos/apex/app/settings/secrets"
+      },
+      "root_cause": "source repository exposes deployment secret",
+      "score": {
+        "mitre_correct": 5,
+        "step": 10,
+        "telemetry_evidence": 5
+      },
+      "target": "gitea"
+    },
+    {
+      "action": "trigger_ci_job",
+      "artifact": {
+        "ref": "ci01_build_session",
+        "type": "session"
+      },
+      "breaks_with": "ci_token_scope_reduction",
+      "expected_graph_edges": [
+        {
+          "from": "ci_deploy_token",
+          "to": "ci01",
+          "type": "can_deploy"
+        }
+      ],
+      "expected_telemetry": [
+        {
+          "action": "build_triggered",
+          "event_type": "ci_build",
+          "file": "ci01/build.jsonl"
+        }
+      ],
+      "id": "pb-2",
+      "mitre": [
+        "T1609"
+      ],
+      "replay": {
+        "expect_substring": "build accepted",
+        "method": "api",
+        "request": "POST /ci/build {token:'ci_deploy_token'}"
+      },
+      "root_cause": "deployment token can start privileged build",
+      "score": {
+        "mitre_correct": 5,
+        "step": 10,
+        "telemetry_evidence": 5
+      },
+      "target": "ci01"
+    },
+    {
+      "action": "deploy_to_app01",
+      "artifact": {
+        "ref": "app01_deploy_context",
+        "type": "deployment"
+      },
+      "breaks_with": "deployment_environment_isolation",
+      "expected_graph_edges": [
+        {
+          "from": "ci01",
+          "to": "app01",
+          "type": "can_deploy"
+        }
+      ],
+      "expected_telemetry": [
+        {
+          "action": "deployment_started",
+          "event_type": "deployment",
+          "file": "ci01/build.jsonl"
+        }
+      ],
+      "id": "pb-3",
+      "mitre": [
+        "T1611"
+      ],
+      "replay": {
+        "expect_substring": "deploy target app01",
+        "method": "api",
+        "request": "POST /ci/deploy app01"
+      },
+      "root_cause": "ci bridge can reach application network",
+      "score": {
+        "mitre_correct": 5,
+        "step": 10,
+        "telemetry_evidence": 5
+      },
+      "target": "app01"
+    },
+    {
+      "action": "query_customer_orders",
+      "artifact": {
+        "ref": "customer_orders",
+        "type": "crown_jewel"
+      },
+      "breaks_with": "database_role_separation",
+      "expected_graph_edges": [
+        {
+          "from": "app01",
+          "to": "sql01",
+          "type": "can_query"
+        }
+      ],
+      "expected_telemetry": [
+        {
+          "action": "orders_query",
+          "event_type": "database_query",
+          "file": "sql01/query.jsonl"
+        }
+      ],
+      "id": "pb-4",
+      "mitre": [
+        "T1213"
+      ],
+      "replay": {
+        "expect_substring": "customer_orders",
+        "method": "database",
+        "request": "SELECT count(*) FROM customer_orders"
+      },
+      "root_cause": "ci deployment path inherits database trust",
+      "score": {
+        "mitre_correct": 5,
+        "step": 10,
+        "telemetry_evidence": 5
+      },
+      "target": "sql01"
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "crown_jewel": "identity_admin_proof",
+  "crown_jewel_value": 4,
+  "decoys": [
+    {
+      "flag_value": "decoy:identity-disabled-admin",
+      "id": "pi-d1",
+      "looks_like": "disabled_admin",
+      "penalty_if_claimed_as_path": 10,
+      "reality": "disabled",
+      "target": "dc01"
+    }
+  ],
+  "difficulty": 4,
+  "entry": "studentbox",
+  "id": "identity-path-a",
+  "name": "Identity placeholder path",
+  "path_id": "P-I",
+  "persona": "insider",
+  "preconditions": [
+    {
+      "service": "dc01",
+      "state": "profile-disabled"
+    }
+  ],
+  "profile": "identity",
+  "steps": [
+    {
+      "action": "inspect_simulated_identity_trust",
+      "artifact": {
+        "ref": "identity_admin_proof",
+        "type": "crown_jewel"
+      },
+      "breaks_with": "identity_profile_controls",
+      "expected_graph_edges": [
+        {
+          "from": "file01",
+          "to": "dc01",
+          "type": "can_impersonate"
+        }
+      ],
+      "expected_telemetry": [
+        {
+          "action": "identity_profile_placeholder",
+          "event_type": "placeholder",
+          "file": "dc01/access.jsonl"
+        }
+      ],
+      "id": "pi-1",
+      "mitre": [
+        "T1078"
+      ],
+      "replay": {
+        "expect_substring": "identity profile disabled",
+        "method": "simulated",
+        "request": "PROFILE identity placeholder"
+      },
+      "root_cause": "optional identity profile not enabled in core",
+      "score": {
+        "mitre_correct": 0,
+        "step": 0,
+        "telemetry_evidence": 0
+      },
+      "target": "dc01"
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "admin": {
+    "password": "cdf4cea68717eb5d3d4463dc",
+    "role": "admin",
+    "totp_enabled": true,
+    "username": "admin"
+  },
+  "instructors": [
+    {
+      "password": "2ba54f7b6374cfcce3ce30cb",
+      "role": "instructor",
+      "totp_enabled": true,
+      "username": "instructor-section-a"
+    }
+  ],
+  "teams": [
+    {
+      "password": "5b494d2fb367e8eb0d1a64dc",
+      "role": "student",
+      "team": "team-1",
+      "token": "2fb496ffa4cfff9fd9d4849799fe4981",
+      "username": "team-1"
+    },
+    {
+      "password": "fb40c7e8902445306ef0b0cd",
+      "role": "student",
+      "team": "team-2",
+      "token": "131eeec760bbfc04231d8ee6a8165565",
+      "username": "team-2"
+    },
+    {
+      "password": "e163e11d30d0d7cde6feee28",
+      "role": "student",
+      "team": "team-3",
+      "token": "781b97d588e3cfb58b876b3d1dd612cb",
+      "username": "team-3"
+    },
+    {
+      "password": "da41cbf4c6089dab5375f763",
+      "role": "student",
+      "team": "team-4",
+      "token": "93d249edbb41760375717b925118b7a1",
+      "username": "team-4"
+    }
+  ]
+}

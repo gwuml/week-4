@@ -1,0 +1,44 @@
+{
+  "control_bonus": 15,
+  "decoy_bonus": 5,
+  "details": [
+    {
+      "awarded": 20,
+      "id": "pa-1",
+      "possible": 20
+    },
+    {
+      "awarded": 20,
+      "id": "pa-2",
+      "possible": 20
+    },
+    {
+      "awarded": 20,
+      "id": "pa-3",
+      "possible": 20
+    },
+    {
+      "awarded": 20,
+      "id": "pa-4",
+      "possible": 20
+    },
+    {
+      "awarded": 20,
+      "id": "pa-5",
+      "possible": 20
+    },
+    {
+      "awarded": 20,
+      "id": "pa-6",
+      "possible": 20
+    }
+  ],
+  "false_penalty": 0,
+  "path_id": "P-A",
+  "percent": 87.5,
+  "possible": 160,
+  "scenario_id": "core-path-a",
+  "score": 140,
+  "submission": "artifacts/submissions/sample_submission_valid.json",
+  "team_id": "team-1"
+}

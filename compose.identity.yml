@@ -1,0 +1,13 @@
+services:
+  identity-seeder:
+    build:
+      context: .
+      dockerfile: services/loghub/Dockerfile
+    profiles: ["identity"]
+    networks:
+      identity:
+        ipv4_address: 10.10.40.90
+      mgmt:
+        ipv4_address: 10.10.60.120
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: ["ALL"]

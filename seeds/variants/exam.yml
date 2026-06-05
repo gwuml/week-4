@@ -1,0 +1,6 @@
+{
+  "flag_prefix": "APEX{exam:",
+  "id": "exam",
+  "secret_salt": "45b0600463da8996",
+  "telemetry_jitter": "bdd7eda1"
+}

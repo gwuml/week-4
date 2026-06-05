@@ -1,0 +1,30 @@
+[
+  {
+    "id": "team-1",
+    "name": "Team 1",
+    "persona": "external_attacker",
+    "token_ref": "team_1_token",
+    "variant": "cohort-a"
+  },
+  {
+    "id": "team-2",
+    "name": "Team 2",
+    "persona": "developer",
+    "token_ref": "team_2_token",
+    "variant": "cohort-b"
+  },
+  {
+    "id": "team-3",
+    "name": "Team 3",
+    "persona": "insider",
+    "token_ref": "team_3_token",
+    "variant": "exam"
+  },
+  {
+    "id": "team-4",
+    "name": "Team 4",
+    "persona": "external_attacker",
+    "token_ref": "team_4_token",
+    "variant": "cohort-a"
+  }
+]

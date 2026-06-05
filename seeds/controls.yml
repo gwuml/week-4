@@ -1,0 +1,60 @@
+[
+  {
+    "cost_usd": 4000,
+    "detectability_delta": {},
+    "id": "patch_web01",
+    "removes_edges": [
+      "pa-1:studentbox->web01"
+    ],
+    "type": "removes_path"
+  },
+  {
+    "cost_usd": 12000,
+    "detectability_delta": {},
+    "id": "service_account_vaulting",
+    "removes_edges": [
+      "pa-2:web01->svc_app",
+      "pa-3:svc_app->app01"
+    ],
+    "type": "removes_path"
+  },
+  {
+    "cost_usd": 7000,
+    "detectability_delta": {},
+    "id": "restrict_backup_share_acl",
+    "removes_edges": [
+      "pa-5:sql01->file01",
+      "pc-1:file01->domain_backup_artifact"
+    ],
+    "type": "removes_path"
+  },
+  {
+    "cost_usd": 9000,
+    "detectability_delta": {},
+    "id": "ci_token_scope_reduction",
+    "removes_edges": [
+      "pb-2:ci_deploy_token->ci01"
+    ],
+    "type": "removes_path"
+  },
+  {
+    "cost_usd": 5000,
+    "detectability_delta": {
+      "pa-1:studentbox->web01": -0.2,
+      "pa-2:web01->svc_app": -0.2,
+      "pa-3:svc_app->app01": -0.2,
+      "pa-4:app01->sql01": -0.2,
+      "pa-5:sql01->file01": -0.2,
+      "pa-6:file01->dc01": -0.2,
+      "pb-1:gitea->ci_deploy_token": -0.2,
+      "pb-2:ci_deploy_token->ci01": -0.2,
+      "pb-3:ci01->app01": -0.2,
+      "pb-4:app01->sql01": -0.2,
+      "pc-1:file01->domain_backup_artifact": -0.2,
+      "pc-2:domain_backup_artifact->dc01": -0.2
+    },
+    "id": "centralized_detection",
+    "removes_edges": [],
+    "type": "detection_only"
+  }
+]

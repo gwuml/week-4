@@ -1,0 +1,13 @@
+services:
+  detection-rule-engine:
+    build:
+      context: .
+      dockerfile: services/loghub/Dockerfile
+    profiles: ["telemetry"]
+    volumes:
+      - ./generated/logs:/logs:ro
+    networks:
+      mgmt:
+        ipv4_address: 10.10.60.130
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: ["ALL"]

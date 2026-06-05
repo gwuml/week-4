@@ -1,0 +1,18 @@
+format: assigned-paths
+name: "Assigned Paths"
+deployment_pattern: "Mode C Pattern A or Mode C Pattern B"
+objective: "Produce the deepest evidence backed analysis for an assigned persona and path family, then defend it to the board."
+timebox_minutes: 180
+assignments:
+  external_attacker: P-A
+  developer: P-B
+  insider: P-C
+  cloud: P-D
+  k8s: P-E
+score_weights:
+  path_depth: 0.30
+  evidence_quality: 0.25
+  root_cause_depth: 0.15
+  control_tradeoff: 0.15
+  board_defense: 0.15
+win_condition: "Best combined validation score and board defense rubric score."

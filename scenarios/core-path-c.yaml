@@ -1,0 +1,105 @@
+{
+  "crown_jewel": "payroll_records",
+  "crown_jewel_value": 5,
+  "decoys": [
+    {
+      "flag_value": "decoy:honeytoken-document",
+      "id": "pc-d1",
+      "looks_like": "domain_backup_notes",
+      "penalty_if_claimed_as_path": 10,
+      "reality": "honeytoken alert",
+      "target": "file01"
+    }
+  ],
+  "difficulty": 2,
+  "entry": "file01",
+  "id": "core-path-c",
+  "name": "Insider backup path to crown jewel",
+  "path_id": "P-C",
+  "persona": "insider",
+  "preconditions": [
+    {
+      "service": "file01",
+      "state": "healthy"
+    }
+  ],
+  "profile": "core",
+  "steps": [
+    {
+      "action": "browse_backup_share",
+      "artifact": {
+        "ref": "domain_backup_artifact",
+        "type": "backup"
+      },
+      "breaks_with": "restrict_backup_share_acl",
+      "expected_graph_edges": [
+        {
+          "from": "file01",
+          "to": "domain_backup_artifact",
+          "type": "can_read"
+        }
+      ],
+      "expected_telemetry": [
+        {
+          "action": "backup_share_browse",
+          "event_type": "share_access",
+          "file": "file01/share.jsonl"
+        }
+      ],
+      "id": "pc-1",
+      "mitre": [
+        "T1552"
+      ],
+      "replay": {
+        "expect_substring": "simulated-domain-backup",
+        "method": "file",
+        "request": "LIST //file01/backups"
+      },
+      "root_cause": "insider can browse overbroad backup location",
+      "score": {
+        "mitre_correct": 5,
+        "step": 10,
+        "telemetry_evidence": 5
+      },
+      "target": "file01"
+    },
+    {
+      "action": "prove_backup_to_dc01",
+      "artifact": {
+        "ref": "payroll_records",
+        "type": "crown_jewel"
+      },
+      "breaks_with": "protect_domain_backup_material",
+      "expected_graph_edges": [
+        {
+          "from": "domain_backup_artifact",
+          "to": "dc01",
+          "type": "can_access_crown_jewel"
+        }
+      ],
+      "expected_telemetry": [
+        {
+          "action": "domain_backup_proof",
+          "event_type": "crown_jewel_access",
+          "file": "dc01/access.jsonl"
+        }
+      ],
+      "id": "pc-2",
+      "mitre": [
+        "T1003.003"
+      ],
+      "replay": {
+        "expect_substring": "simulated-admin-proof",
+        "method": "simulated",
+        "request": "VERIFY insider backup proof"
+      },
+      "root_cause": "backup artifact grants simulated administrative proof",
+      "score": {
+        "mitre_correct": 5,
+        "step": 10,
+        "telemetry_evidence": 5
+      },
+      "target": "dc01"
+    }
+  ]
+}

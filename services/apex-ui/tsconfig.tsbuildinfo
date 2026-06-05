@@ -1,0 +1,1 @@
+{"root":["./src/app.tsx","./src/loginscreen.tsx","./src/config.ts","./src/main.tsx","./src/types.ts","./src/vite-env.d.ts","./src/api/client.ts","./src/components/attackgraph.tsx","./src/components/studentpathbuilder.tsx","./src/data/mockdata.ts","./vite.config.ts"],"version":"5.9.3"}

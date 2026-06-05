@@ -1,0 +1,374 @@
+services:
+  edge-gateway:
+    build: ./services/edge-gateway
+    depends_on:
+      apex-ui:
+        condition: service_healthy
+      apex-api:
+        condition: service_healthy
+      scoreboard:
+        condition: service_healthy
+    ports:
+      - "8088:8088"
+    networks:
+      edge_net:
+        ipv4_address: 10.10.0.10
+      mgmt:
+        ipv4_address: 10.10.60.10
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: ["ALL"]
+    read_only: true
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8088/health', timeout=2).read()"]
+      interval: 10s
+      timeout: 3s
+      retries: 10
+
+  apex-ui:
+    build:
+      context: .
+      dockerfile: services/apex-ui/Dockerfile
+    networks:
+      mgmt:
+        ipv4_address: 10.10.60.20
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: ["ALL"]
+    read_only: true
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:80', timeout=2).read()"]
+      interval: 10s
+      timeout: 3s
+      retries: 10
+
+  apex-api:
+    build:
+      context: .
+      dockerfile: services/apex-api/Dockerfile
+    environment:
+      APEX_DATA_DIR: /data
+      APEX_JWT_SECRET: ${APEX_JWT_SECRET:-local-dev-change-me}
+    volumes:
+      - ./generated:/app/generated
+      - ./seeds:/app/seeds:ro
+      - ./scenarios:/app/scenarios:ro
+      - ./instructor:/app/instructor:ro
+    networks:
+      mgmt:
+        ipv4_address: 10.10.60.30
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: ["ALL"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health', timeout=2).read()"]
+      interval: 10s
+      timeout: 3s
+      retries: 10
+
+  scenario-engine:
+    build:
+      context: .
+      dockerfile: services/scenario-engine/Dockerfile
+    volumes:
+      - ./generated:/app/generated
+      - ./scenarios:/app/scenarios:ro
+    networks:
+      mgmt:
+        ipv4_address: 10.10.60.40
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: ["ALL"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000', timeout=2).read()"]
+      interval: 10s
+      timeout: 3s
+      retries: 10
+
+  graph-engine:
+    build:
+      context: .
+      dockerfile: services/graph-engine/Dockerfile
+    volumes:
+      - ./seeds:/app/seeds:ro
+      - ./instructor/expected-graphs:/app/instructor/expected-graphs
+    networks:
+      mgmt:
+        ipv4_address: 10.10.60.50
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: ["ALL"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000', timeout=2).read()"]
+      interval: 10s
+      timeout: 3s
+      retries: 10
+
+  report-engine:
+    build:
+      context: .
+      dockerfile: services/report-engine/Dockerfile
+    volumes:
+      - ./artifacts/reports:/app/artifacts/reports
+      - ./generated:/app/generated:ro
+    networks:
+      mgmt:
+        ipv4_address: 10.10.60.60
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: ["ALL"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000', timeout=2).read()"]
+      interval: 10s
+      timeout: 3s
+      retries: 10
+
+  scoreboard:
+    build:
+      context: .
+      dockerfile: services/scoreboard/Dockerfile
+    volumes:
+      - ./generated:/app/generated
+    networks:
+      mgmt:
+        ipv4_address: 10.10.60.70
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: ["ALL"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000', timeout=2).read()"]
+      interval: 10s
+      timeout: 3s
+      retries: 10
+
+  loghub:
+    build:
+      context: .
+      dockerfile: services/loghub/Dockerfile
+    volumes:
+      - apex_runtime_logs:/logs
+    networks:
+      mgmt:
+        ipv4_address: 10.10.60.80
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: ["ALL"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000', timeout=2).read()"]
+      interval: 10s
+      timeout: 3s
+      retries: 10
+
+  postgres:
+    build:
+      context: .
+      dockerfile: services/loghub/Dockerfile
+    networks:
+      mgmt:
+        ipv4_address: 10.10.60.90
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: ["ALL"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000', timeout=2).read()"]
+      interval: 10s
+      timeout: 3s
+      retries: 10
+
+  redis:
+    build:
+      context: .
+      dockerfile: services/loghub/Dockerfile
+    networks:
+      mgmt:
+        ipv4_address: 10.10.60.100
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: ["ALL"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000', timeout=2).read()"]
+      interval: 10s
+      timeout: 3s
+      retries: 10
+
+  studentbox:
+    build: ./services/studentbox
+    command: ["sleep", "infinity"]
+    volumes:
+      - ./workspace:/workspace
+    networks:
+      dmz:
+        ipv4_address: 10.10.10.10
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: ["ALL"]
+    read_only: true
+    tmpfs:
+      - /tmp
+    healthcheck:
+      test: ["CMD", "python", "-c", "print('studentbox ok')"]
+      interval: 10s
+      timeout: 3s
+      retries: 10
+
+  web01:
+    build: ./services/web01
+    environment:
+      APEX_LOG_DIR: /logs
+    volumes:
+      - apex_runtime_logs:/logs
+    networks:
+      dmz:
+        ipv4_address: 10.10.10.20
+      appnet:
+        ipv4_address: 10.10.20.20
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: ["ALL"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=2).read()"]
+      interval: 10s
+      timeout: 3s
+      retries: 10
+
+  app01:
+    build: ./services/app01
+    environment:
+      APEX_LOG_DIR: /logs
+    volumes:
+      - apex_runtime_logs:/logs
+    networks:
+      appnet:
+        ipv4_address: 10.10.20.30
+      datanet:
+        ipv4_address: 10.10.30.30
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: ["ALL"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=2).read()"]
+      interval: 10s
+      timeout: 3s
+      retries: 10
+
+  sql01:
+    build: ./services/sql01
+    environment:
+      APEX_LOG_DIR: /logs
+    volumes:
+      - apex_runtime_logs:/logs
+    networks:
+      datanet:
+        ipv4_address: 10.10.30.40
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: ["ALL"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=2).read()"]
+      interval: 10s
+      timeout: 3s
+      retries: 10
+
+  file01:
+    build: ./services/file01
+    environment:
+      APEX_LOG_DIR: /logs
+    volumes:
+      - apex_runtime_logs:/logs
+    networks:
+      datanet:
+        ipv4_address: 10.10.30.50
+      identity:
+        ipv4_address: 10.10.40.50
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: ["ALL"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=2).read()"]
+      interval: 10s
+      timeout: 3s
+      retries: 10
+
+  dc01:
+    build: ./services/dc01
+    environment:
+      APEX_LOG_DIR: /logs
+    volumes:
+      - apex_runtime_logs:/logs
+    networks:
+      identity:
+        ipv4_address: 10.10.40.60
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: ["ALL"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=2).read()"]
+      interval: 10s
+      timeout: 3s
+      retries: 10
+
+  gitea:
+    build: ./services/gitea
+    environment:
+      APEX_LOG_DIR: /logs
+    volumes:
+      - apex_runtime_logs:/logs
+    networks:
+      devnet:
+        ipv4_address: 10.10.50.20
+      appnet:
+        ipv4_address: 10.10.20.70
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: ["ALL"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=2).read()"]
+      interval: 10s
+      timeout: 3s
+      retries: 10
+
+  ci01:
+    build: ./services/ci01
+    environment:
+      APEX_LOG_DIR: /logs
+    volumes:
+      - apex_runtime_logs:/logs
+    networks:
+      devnet:
+        ipv4_address: 10.10.50.30
+      appnet:
+        ipv4_address: 10.10.20.80
+      datanet:
+        ipv4_address: 10.10.30.80
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: ["ALL"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=2).read()"]
+      interval: 10s
+      timeout: 3s
+      retries: 10
+
+networks:
+  edge_net:
+    ipam:
+      config:
+        - subnet: 10.10.0.0/24
+  dmz:
+    internal: true
+    ipam:
+      config:
+        - subnet: 10.10.10.0/24
+  appnet:
+    internal: true
+    ipam:
+      config:
+        - subnet: 10.10.20.0/24
+  datanet:
+    internal: true
+    ipam:
+      config:
+        - subnet: 10.10.30.0/24
+  identity:
+    internal: true
+    ipam:
+      config:
+        - subnet: 10.10.40.0/24
+  devnet:
+    internal: true
+    ipam:
+      config:
+        - subnet: 10.10.50.0/24
+  mgmt:
+    internal: true
+    ipam:
+      config:
+        - subnet: 10.10.60.0/24
+
+volumes:
+  # Live service telemetry is written to a named volume so writes always
+  # succeed regardless of the host Docker bind mount backend. The deterministic
+  # seeded telemetry that the platform reads lives separately under generated.
+  apex_runtime_logs: {}

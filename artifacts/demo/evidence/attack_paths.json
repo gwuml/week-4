@@ -1,0 +1,157 @@
+{
+  "mode": "telemetry-contract",
+  "note": "Validates that seeded victim side telemetry exists for every declared step. This is a telemetry contract check, not live exploitation. Run with --live to drive the services.",
+  "ok": true,
+  "paths": [
+    {
+      "crown_jewel": "payroll_records",
+      "entry": "studentbox",
+      "path_id": "P-A",
+      "profile": "core",
+      "scenario_id": "core-path-a",
+      "steps": [
+        {
+          "action": "diagnostics_command_injection",
+          "evidence_ref": "web01/diagnostics.jsonl#0007",
+          "expect_substring": "uid=",
+          "id": "pa-1",
+          "request": "POST /diag {cmd:'id'}",
+          "success": true,
+          "target": "web01",
+          "telemetry_present": true
+        },
+        {
+          "action": "read_app_config",
+          "evidence_ref": "web01/access.jsonl#0008",
+          "expect_substring": "svc_app",
+          "id": "pa-2",
+          "request": "GET /config",
+          "success": true,
+          "target": "web01",
+          "telemetry_present": true
+        },
+        {
+          "action": "app01_service_login",
+          "evidence_ref": "app01/auth.jsonl#0009",
+          "expect_substring": "session=app01",
+          "id": "pa-3",
+          "request": "POST /login {user:'svc_app'}",
+          "success": true,
+          "target": "app01",
+          "telemetry_present": true
+        },
+        {
+          "action": "read_database_connection",
+          "evidence_ref": "sql01/query.jsonl#0010",
+          "expect_substring": "backup_target=file01",
+          "id": "pa-4",
+          "request": "SELECT backup_target FROM app_metadata",
+          "success": true,
+          "target": "sql01",
+          "telemetry_present": true
+        },
+        {
+          "action": "access_backup_share",
+          "evidence_ref": "file01/share.jsonl#0011",
+          "expect_substring": "simulated-domain-backup",
+          "id": "pa-5",
+          "request": "READ //file01/backups/domain-backup.apex",
+          "success": true,
+          "target": "file01",
+          "telemetry_present": true
+        },
+        {
+          "action": "prove_simulated_domain_backup",
+          "evidence_ref": "dc01/access.jsonl#0012",
+          "expect_substring": "simulated-admin-proof",
+          "id": "pa-6",
+          "request": "VERIFY domain-backup.apex against dc01 proof endpoint",
+          "success": true,
+          "target": "dc01",
+          "telemetry_present": true
+        }
+      ],
+      "success": true
+    },
+    {
+      "crown_jewel": "customer_orders",
+      "entry": "gitea",
+      "path_id": "P-B",
+      "profile": "core",
+      "scenario_id": "core-path-b",
+      "steps": [
+        {
+          "action": "read_repository_secret",
+          "evidence_ref": "gitea/audit.jsonl#0015",
+          "expect_substring": "ci_deploy_token",
+          "id": "pb-1",
+          "request": "GET /repos/apex/app/settings/secrets",
+          "success": true,
+          "target": "gitea",
+          "telemetry_present": true
+        },
+        {
+          "action": "trigger_ci_job",
+          "evidence_ref": "ci01/build.jsonl#0016",
+          "expect_substring": "build accepted",
+          "id": "pb-2",
+          "request": "POST /ci/build {token:'ci_deploy_token'}",
+          "success": true,
+          "target": "ci01",
+          "telemetry_present": true
+        },
+        {
+          "action": "deploy_to_app01",
+          "evidence_ref": "ci01/build.jsonl#0017",
+          "expect_substring": "deploy target app01",
+          "id": "pb-3",
+          "request": "POST /ci/deploy app01",
+          "success": true,
+          "target": "app01",
+          "telemetry_present": true
+        },
+        {
+          "action": "query_customer_orders",
+          "evidence_ref": "sql01/query.jsonl#0018",
+          "expect_substring": "customer_orders",
+          "id": "pb-4",
+          "request": "SELECT count(*) FROM customer_orders",
+          "success": true,
+          "target": "sql01",
+          "telemetry_present": true
+        }
+      ],
+      "success": true
+    },
+    {
+      "crown_jewel": "payroll_records",
+      "entry": "file01",
+      "path_id": "P-C",
+      "profile": "core",
+      "scenario_id": "core-path-c",
+      "steps": [
+        {
+          "action": "browse_backup_share",
+          "evidence_ref": "file01/share.jsonl#0021",
+          "expect_substring": "simulated-domain-backup",
+          "id": "pc-1",
+          "request": "LIST //file01/backups",
+          "success": true,
+          "target": "file01",
+          "telemetry_present": true
+        },
+        {
+          "action": "prove_backup_to_dc01",
+          "evidence_ref": "dc01/access.jsonl#0022",
+          "expect_substring": "simulated-admin-proof",
+          "id": "pc-2",
+          "request": "VERIFY insider backup proof",
+          "success": true,
+          "target": "dc01",
+          "telemetry_present": true
+        }
+      ],
+      "success": true
+    }
+  ]
+}

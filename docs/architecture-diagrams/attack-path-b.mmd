@@ -1,0 +1,6 @@
+flowchart LR
+  Gitea[gitea] --> Secret[source-code secret]
+  Secret --> CI[ci01]
+  CI --> Token[deploy token]
+  Token --> App[app01]
+  App --> SQL[sql01]

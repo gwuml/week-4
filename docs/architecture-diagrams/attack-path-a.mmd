@@ -1,0 +1,10 @@
+flowchart LR
+  Studentbox[studentbox] --> Web[web01 diagnostics command injection]
+  Web --> Config[readable app config]
+  Config --> Svc[svc_app reused credential]
+  Svc --> App[app01 authenticated access]
+  App --> SQL[sql01 connection string]
+  SQL --> Metadata[backup relationship metadata]
+  Metadata --> File[file01 backup share]
+  File --> Backup[simulated domain backup]
+  Backup --> DC[dc01 simulated admin proof]
